@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ recette.titre }}{% endblock %}
+
+{% block body %}
+<h1>{{ recette.titre }}</h1>
+<img class="recette-detail-img" src="{{ asset('images/' ~ recette.image) }}" alt="{{ recette.titre }}">
+<div class="recette-description">
+    <p>{{ recette.description|raw }}</p>
+</div>
+<a href="{{ path('recette_index') }}">Retour aux recettes</a>
+{% endblock %}

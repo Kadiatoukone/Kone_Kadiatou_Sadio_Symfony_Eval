@@ -1,0 +1,78 @@
+{
+    "type": "project",
+    "license": "proprietary",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.2",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "doctrine/doctrine-bundle": "*",
+        "doctrine/doctrine-migrations-bundle": "*",
+        "symfony/asset": "*",
+        "symfony/form": "*",
+        "symfony/framework-bundle": "7.4.*",
+        "symfony/mailer": "*",
+        "symfony/orm-pack": "*",
+        "symfony/runtime": "7.4.*",
+        "symfony/security-bundle": "*",
+        "symfony/twig-pack": "*",
+        "symfony/validator": "*",
+        "symfony/yaml": "*",
+        "symfonycasts/verify-email-bundle": "^1.12"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "symfony/flex": true,
+            "symfony/runtime": true
+        },
+        "bump-after-update": true,
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "replace": {
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*"
+    },
+    "scripts": {
+        "auto-scripts": {
+        "cache:clear": "cache:clear",
+        "assets:install %PUBLIC_DIR%": "assets:install %PUBLIC_DIR%"
+        },
+        "post-install-cmd": [
+            "@auto-scripts"
+        ],
+        "post-update-cmd": [
+            "@auto-scripts"
+        ]
+    },
+    "conflict": {
+        "symfony/symfony": "*"
+    },
+    "extra": {
+    "symfony": {
+        "require": "7.4.*"
+    }
+    },
+    "require-dev": {
+        "symfony/maker-bundle": "*"
+    }
+}

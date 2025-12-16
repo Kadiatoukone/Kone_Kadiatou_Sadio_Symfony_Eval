@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Recettes Symfony{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
+</head>
+<body>
+<nav>
+    <a href="{{ path('home') }}">Accueil</a>
+    <a href="{{ path('recette_index') }}">Recettes</a>
+
+    {% if app.user %}
+        {% if 'ROLE_ADMIN' in app.user.roles %}
+            <a href="{{ path('admin') }}">Admin</a>
+        {% endif %}
+        <a href="{{ path('app_logout') }}">Déconnexion</a>
+    {% else %}
+        <a href="{{ path('app_login') }}">Connexion</a>
+        <a href="{{ path('app_register') }}">Inscription</a>
+    {% endif %}
+</nav>
+
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="flash {{ label }}">{{ message }}</div>
+    {% endfor %}
+{% endfor %}
+
+<main>
+    {% block body %}{% endblock %}
+</main>
+
+<footer>
+    &copy; {{ "now"|date("Y") }} Recettes Symfony
+</footer>
+</body>
+</html>

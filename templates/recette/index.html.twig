@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recettes{% endblock %}
+
+{% block body %}
+<h1>Toutes les recettes</h1>
+<div class="recette-list">
+    {% for recette in recettes %}
+        <div class="recette-item">
+            <img src="{{ asset('images/' ~ recette.image) }}" alt="{{ recette.titre }}">
+            <div class="recette-info">
+                <h3>{{ recette.titre }}</h3>
+                <p>{{ recette.description|raw }}</p>
+                <a href="{{ path('recette_show', {'id': recette.id}) }}">Voir la recette</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
